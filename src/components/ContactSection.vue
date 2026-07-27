@@ -23,9 +23,19 @@
           <div v-if="submitSuccess" class="mb-6 p-4 bg-emerald-500/10 border border-emerald-400/40 rounded-lg text-emerald-300 font-mono text-sm flex items-center justify-between animate-fadeIn">
             <div class="flex items-center gap-2">
               <span class="text-emerald-400 font-bold">✓</span>
-              <span>Mensagem registrada com sucesso! Em breve entrarei em contato.</span>
+              <span>Mensagem enviada com sucesso! Em breve entrarei em contato.</span>
             </div>
-            <button @click="submitSuccess = false" class="text-emerald-500 hover:text-emerald-300 font-bold text-xs ml-3">
+            <button @click="submitSuccess = false" class="text-emerald-500 hover:text-emerald-300 font-bold text-xs ml-3 cursor-pointer">
+              [FECHAR]
+            </button>
+          </div>
+
+          <div v-if="errorMessage" class="mb-6 p-4 bg-red-500/10 border border-red-400/40 rounded-lg text-red-300 font-mono text-sm flex items-center justify-between animate-fadeIn">
+            <div class="flex items-center gap-2">
+              <span class="text-red-400 font-bold">✕</span>
+              <span>{{ errorMessage }}</span>
+            </div>
+            <button @click="errorMessage = ''" class="text-red-400 hover:text-red-200 font-bold text-xs ml-3 cursor-pointer">
               [FECHAR]
             </button>
           </div>  
@@ -95,7 +105,7 @@
                 <span v-if="!isSubmitting">> Enviar Mensagem</span>
                 <span v-else class="flex items-center gap-2">
                   <span class="inline-block w-4 h-4 border-2 border-emerald-400 border-t-transparent rounded-full animate-spin"></span>
-                  Transmitindo dados...
+                  Enviando mensagem...
                 </span>
               </button>
             </div>
@@ -155,22 +165,47 @@ const form = reactive({
 
 const isSubmitting = ref(false);
 const submitSuccess = ref(false);
+const errorMessage = ref('');
 
 const handleSubmit = async () => {
   isSubmitting.value = true;
   submitSuccess.value = false;
+  errorMessage.value = '';
 
-  // Prepared for free email integration (e.g. Web3Forms / EmailJS)
-  // For now we simulate transmission feedback
-  await new Promise(resolve => setTimeout(resolve, 1000));
+  const apiKey = import.meta.env.VITE_WEB3FORMS_KEY;
 
-  isSubmitting.value = false;
-  submitSuccess.value = true;
+  try {
+    const response = await fetch('https://api.web3forms.com/submit', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Accept': 'application/json'
+      },
+      body: JSON.stringify({
+        access_key: apiKey,
+        name: form.name,
+        email: form.email,
+        subject: form.subject,
+        message: form.message,
+        from_name: 'Portfólio Web'
+      })
+    });
 
-  // Reset form fields
-  form.name = '';
-  form.email = '';
-  form.subject = '';
-  form.message = '';
+    const result = await response.json();
+
+    if (result.success) {
+      submitSuccess.value = true;
+      form.name = '';
+      form.email = '';
+      form.subject = '';
+      form.message = '';
+    } else {
+      errorMessage.value = result.message || 'Erro ao enviar mensagem. Tente novamente.';
+    }
+  } catch (error) {
+    errorMessage.value = 'Falha de conexão ao enviar e-mail. Tente novamente.';
+  } finally {
+    isSubmitting.value = false;
+  }
 };
 </script>
