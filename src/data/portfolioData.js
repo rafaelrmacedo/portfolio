@@ -138,3 +138,38 @@ export const skillsData = {
     'Atenção a detalhes'
   ]
 };
+
+export const projectsData = {
+  title: 'Projetos',
+  command: 'ls -la ./projects/',
+  projects: [
+    {
+      id: 'pix-pro',
+      name: 'PixPro',
+      tagline: 'Plataforma Distribuída de Processamento de Imagens com IA',
+      description: 'Plataforma escalável com microsserviços, CQRS e arquitetura orientada a eventos para processamento distribuído de imagens.',
+      highlights: [
+        'Microsserviços desacoplados com mensageria assíncrona via RabbitMQ e API Gateway unificado',
+        'Padrão CQRS com PostgreSQL para gravação e Redis para leitura rápida',
+        'Notificações em tempo real via WebSockets e observabilidade com Prometheus e Circuit Breaker.',
+        'Ambiente multi-container com Docker Compose e esteira de CI/CD automatizada no GitLab'
+      ],
+      technologies: ['TypeScript', 'React', 'NestJS', 'Node.js', 'PostgreSQL', 'Redis', 'RabbitMQ', 'Docker', 'Prometheus'],
+      github: 'https://github.com/rafaelrmacedo/pix-pro'
+    },
+    {
+      id: 'playwright-api-framework',
+      name: 'Playwright API Testing Framework',
+      tagline: 'Framework de Testes de API & Biblioteca NPM Reutilizável',
+      description: 'Biblioteca NPM type-safe e reutilizável construída sobre o APIRequestContext do Playwright para automação de testes de API e validação contratual.',
+      highlights: [
+        'Distribuída como biblioteca TypeScript modular com tipagem completa',
+        'Fixtures customizadas com injeção de handler HTTP para testes limpos',
+        'Validação de contratos de API',
+        'Tratamento centralizado de requisições com logging automático de requests e responses'
+      ],
+      technologies: ['TypeScript', 'Playwright', 'Node.js', 'NPM', 'pnpm', 'OpenAPI'],
+      github: 'https://github.com/rafaelrmacedo/playwright-api-framework'
+    }
+  ]
+};

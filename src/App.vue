@@ -12,18 +12,7 @@
 
       <AboutSection />
 
-      <section id="projects" class="py-16 max-w-7xl mx-auto px-6">
-        <div class="bg-[#080e09]/80 border border-dashed border-emerald-500/25 rounded-lg p-8 backdrop-blur-md">
-          <div class="font-mono text-xs text-[#7aa382] mb-3 flex gap-2">
-            <span class="text-emerald-400 font-bold">guest@rafael:~$</span>
-            <span>ls -la ./projects/</span>
-          </div>
-          <h2 class="font-mono text-emerald-400 text-xl font-bold mb-2 tracking-wide">/// Projetos</h2>
-          <p class="text-[#7aa382] text-sm">
-            Seção em carregamento... (Em breve: portfólio de projetos fullstack, demos interativos e métricas de desempenho).
-          </p>
-        </div>
-      </section>
+      <ProjectsSection />
 
       <SkillsSection />
     </main>
@@ -42,6 +31,7 @@ import MatrixBackground from './components/MatrixBackground.vue';
 import AppHeader from './components/AppHeader.vue';
 import HeroSection from './components/HeroSection.vue';
 import AboutSection from './components/AboutSection.vue';
+import ProjectsSection from './components/ProjectsSection.vue';
 import SkillsSection from './components/SkillsSection.vue';
 
 const isMatrixActive = ref(false);
