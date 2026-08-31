@@ -1,0 +1,234 @@
+{
+  "common": {
+    "guest": "guest",
+    "userPrompt": "guest@rafael:~$"
+  },
+  "header": {
+    "nav": [
+      {
+        "id": "hero",
+        "label": "home",
+        "href": "#hero"
+      },
+      {
+        "id": "about",
+        "label": "about",
+        "href": "#about"
+      },
+      {
+        "id": "projects",
+        "label": "projects",
+        "href": "#projects"
+      },
+      {
+        "id": "skills",
+        "label": "skills",
+        "href": "#skills"
+      }
+    ],
+    "matrix": "Matrix",
+    "mobilePanel": "/// NAVIGATION_PANEL",
+    "menuOpen": "MENU",
+    "menuClose": "CLOSE",
+    "goToTop": "Scroll to top"
+  },
+  "hero": {
+    "greeting": "Hello, I'm",
+    "name": "Rafael Macedo",
+    "role": "Full-stack Developer",
+    "bio": [
+      "Software Engineering student, combining practical experience in **Full-stack development, QA, and DevOps** with a focus on high availability, efficiency, and scalable architecture.",
+      "Currently working as a **Full-stack Developer**, responsible for the frontend architecture and microservices of a travel system's financial ecosystem (transactions, expenses, wallets, and refunds).",
+      "Proven track record in QA structuring E2E test automation and CI/CD pipelines. Core focus on **TypeScript, Next.js, React, NestJS, MySQL, PostgreSQL, Docker, and Kubernetes**."
+    ],
+    "buttons": {
+      "cv": "View / Download CV",
+      "github": "GitHub Profile",
+      "linkedin": "LinkedIn Profile",
+      "email": "Send E-mail"
+    }
+  },
+  "about": {
+    "title": "About me",
+    "command": "cat ./About_me.md",
+    "summary": [
+      "I am a software engineering student building end-to-end software solutions, easily navigating frontend, backend, quality assurance (QA), and cloud infrastructure.",
+      "I have solid experience developing critical systems with complex business rules, database modeling, rigorous data validation, and continuous delivery with automated tests.",
+      "I constantly strive for clean code and architecture to build modern, testable, and maintainable applications in production."
+    ],
+    "experienceTitle": "Professional Experience",
+    "activeBadge": "CURRENT",
+    "experiences": [
+      {
+        "role": "Full-stack Developer",
+        "company": "PASS",
+        "period": "Apr 2026 - Present",
+        "current": true,
+        "description": "Part of the core development team managing the financial ecosystem of a travel system.",
+        "highlights": [
+          "Responsible for designing, developing, and maintaining robust services for financial transactions, expenses, wallets, and refunds.",
+          "Responsible for the frontend architecture of financial interfaces using Next.js, React, and TypeScript, ensuring rigorous data validation.",
+          "Develop scalable and secure backend microservices using NestJS, TypeScript, and MySQL."
+        ],
+        "tags": [
+          "TypeScript",
+          "Next.js",
+          "React",
+          "NestJS",
+          "MySQL",
+          "Microservices"
+        ]
+      },
+      {
+        "role": "QA / Test Automation",
+        "company": "Quarta Casa",
+        "period": "Jul 2025 - Nov 2025",
+        "current": false,
+        "description": "Structuring testing processes and quality standards in an agile environment focused on product stability.",
+        "highlights": [
+          "Automated over 20 critical application scenarios with end-to-end (E2E) tests, reducing manual testing time by 60%.",
+          "Integrated automated testing into CI/CD pipelines via GitHub Actions for early bug detection.",
+          "Modeled test scenarios using Gherkin and managed execution cycles in Jira and Zephyr to support the engineering team."
+        ],
+        "tags": [
+          "Playwright",
+          "Puppeteer",
+          "GitHub Actions",
+          "CI/CD",
+          "Gherkin",
+          "Jira",
+          "Scrum"
+        ]
+      }
+    ],
+    "educationTitle": "Education",
+    "education": {
+      "degree": "Bachelor's Degree in Software Engineering",
+      "institution": "Jala University, USA - Remote",
+      "period": "Jan 2024 - Dec 2027",
+      "status": "In progress",
+      "badge": "BACHELOR"
+    }
+  },
+  "projects": {
+    "title": "Featured Projects",
+    "command": "ls -la ./projects/",
+    "viewOnGithub": "View repository on GitHub",
+    "projects": [
+      {
+        "id": "pix-pro",
+        "name": "PixPro",
+        "tagline": "Distributed AI Image Processing Platform",
+        "description": "Scalable platform built with microservices, CQRS, and event-driven architecture for distributed image processing.",
+        "highlights": [
+          "Decoupled microservices with asynchronous messaging via RabbitMQ and a unified API Gateway",
+          "CQRS pattern with PostgreSQL for writes (Commands) and Redis for high-speed reads (Queries)",
+          "Real-time notifications via WebSockets and observability with Prometheus and Circuit Breaker",
+          "Multi-container environment with Docker Compose and automated GitLab CI/CD pipelines"
+        ],
+        "technologies": [
+          "TypeScript",
+          "React",
+          "NestJS",
+          "Node.js",
+          "PostgreSQL",
+          "Redis",
+          "RabbitMQ",
+          "Docker",
+          "Prometheus"
+        ],
+        "github": "https://github.com/rafaelrmacedo/pix-pro"
+      },
+      {
+        "id": "playwright-api-framework",
+        "name": "Playwright API Testing Framework",
+        "tagline": "API Testing Framework & Reusable NPM Library",
+        "description": "Extensible, type-safe, and reusable NPM library built on top of Playwright's APIRequestContext for API test automation and contract testing.",
+        "highlights": [
+          "Distributed as a modular TypeScript library with complete type definitions (.d.ts)",
+          "Custom fixtures with injected HTTP handler for clean, structured tests",
+          "OpenAPI / Swagger contract validation out-of-the-box",
+          "Centralized request handling with automatic request and response logging"
+        ],
+        "technologies": [
+          "TypeScript",
+          "Playwright",
+          "Node.js",
+          "NPM",
+          "pnpm",
+          "OpenAPI"
+        ],
+        "github": "https://github.com/rafaelrmacedo/playwright-api-framework"
+      }
+    ]
+  },
+  "skills": {
+    "title": "Skills & Technologies",
+    "command": "./Skills.sh --list-all",
+    "categories": [
+      {
+        "name": "Languages",
+        "skills": [
+          "TypeScript",
+          "JavaScript",
+          "SQL"
+        ]
+      },
+      {
+        "name": "Frontend & Frameworks",
+        "skills": [
+          "Next.js",
+          "React",
+          "Vue.js",
+          "HTML5 / CSS3",
+          "Tailwind CSS"
+        ]
+      },
+      {
+        "name": "Backend & Architecture",
+        "skills": [
+          "NestJS",
+          "Node.js",
+          "RESTful APIs",
+          "Microservices"
+        ]
+      },
+      {
+        "name": "Testing & QA",
+        "skills": [
+          "Playwright",
+          "Puppeteer",
+          "E2E Testing",
+          "Gherkin",
+          "Jira",
+          "Zephyr"
+        ]
+      },
+      {
+        "name": "Databases",
+        "skills": [
+          "MySQL",
+          "PostgreSQL"
+        ]
+      },
+      {
+        "name": "DevOps & Infrastructure",
+        "skills": [
+          "Linux",
+          "Docker",
+          "Kubernetes",
+          "Google Cloud",
+          "GitHub Actions",
+          "GitLab CI",
+          "Git"
+        ]
+      }
+    ]
+  },
+  "cvModal": {
+    "download": "Download PDF",
+    "newTab": "New tab",
+    "status": "STATUS: PDF_LOADED",
+    "escHint": "Press ESC to close"
+  }
+}

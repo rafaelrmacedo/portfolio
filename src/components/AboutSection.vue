@@ -5,7 +5,7 @@
       <!-- terminal header -->
       <div class="font-mono text-xs text-[#7aa382] mb-6 flex items-center justify-between border-b-2 border-emerald-500/30 pb-3">
         <div class="flex items-center gap-2">
-          <span class="text-cyan-400 font-bold">guest@rafael:~$</span>
+          <span class="text-cyan-400 font-bold">{{ data.common?.userPrompt || 'visitante@rafael:~$' }}</span>
           <span class="text-emerald-300">{{ aboutData.command }}</span>
         </div>
         <span class="hidden sm:inline text-emerald-500 text-[0.75rem]">STATUS: 200_OK</span>
@@ -27,7 +27,7 @@
         <div class="flex flex-col gap-6 pt-2">
           <div class="flex items-center gap-2 border-b border-dashed border-emerald-500/25 pb-2">
             <span class="text-cyan-400 font-mono text-sm font-bold">&gt;</span>
-            <h3 class="font-mono text-emerald-300 text-lg font-semibold tracking-wide">Experiência Profissional</h3>
+            <h3 class="font-mono text-emerald-300 text-lg font-semibold tracking-wide">{{ aboutData.experienceTitle }}</h3>
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -49,7 +49,7 @@
                     v-if="exp.current" 
                     class="px-2.5 py-0.5 rounded text-[0.7rem] font-mono font-bold bg-emerald-500/15 border border-emerald-400/50 text-emerald-300 animate-pulse"
                   >
-                    ATIVO
+                    {{ aboutData.activeBadge }}
                   </span>
                 </div>
 
@@ -84,13 +84,13 @@
         <div class="flex flex-col gap-4 pt-2">
           <div class="flex items-center gap-2 border-b border-dashed border-emerald-500/25 pb-2">
             <span class="text-cyan-400 font-mono text-sm font-bold">&gt;</span>
-            <h3 class="font-mono text-emerald-300 text-lg font-semibold tracking-wide">Formação Acadêmica</h3>
+            <h3 class="font-mono text-emerald-300 text-lg font-semibold tracking-wide">{{ aboutData.educationTitle }}</h3>
           </div>
 
           <div class="bg-[#050b06]/80 border border-emerald-500/30 hover:border-emerald-400/50 rounded-lg p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 transition-all duration-300">
             <div>
               <div class="flex items-center gap-2 mb-1">
-                <span class="text-cyan-400 font-mono text-xs font-bold">[GRADUAÇÃO]</span>
+                <span class="text-cyan-400 font-mono text-xs font-bold">[{{ aboutData.education.badge }}]</span>
                 <span class="text-emerald-400 text-xs font-mono font-medium">{{ aboutData.education.status }}</span>
               </div>
               <h4 class="font-mono text-base sm:text-lg font-bold text-[#e2ffe9]">
@@ -116,5 +116,8 @@
 
 <script setup>
 import { aboutData } from '../data/portfolioData';
+import { useI18n } from '../composables/useI18n';
 import { formatBioText } from '../utils/formatters';
+
+const { data } = useI18n();
 </script>

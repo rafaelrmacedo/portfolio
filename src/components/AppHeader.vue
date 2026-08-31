@@ -8,9 +8,9 @@
       <a 
         href="#hero" 
         class="font-mono font-bold text-[0.95rem] text-[#e2ffe9] flex items-center gap-0.5 px-2.5 py-1.5 bg-emerald-500/5 border border-emerald-500/20 rounded hover:border-emerald-400 hover:shadow-[0_0_12px_rgba(0,255,102,0.3)] hover:bg-emerald-500/10 transition-all duration-200"
-        title="Ir para o topo"
+        :title="data.header?.goToTop || 'Ir para o topo'"
       >
-        <span class="text-cyan-400">guest</span>
+        <span class="text-cyan-400">{{ data.common?.guest || 'visitante' }}</span>
         <span class="text-emerald-700">@</span>
         <span class="text-emerald-400">rafael</span>
         <span class="text-white">:~$</span>
@@ -47,6 +47,30 @@
           </a>
         </nav>
 
+        <!-- language switcher (desktop) -->
+        <div class="flex items-center bg-emerald-500/5 border border-emerald-500/20 rounded p-0.5 font-mono text-xs">
+          <button 
+            @click="setLocale('pt')"
+            class="px-2 py-1 rounded transition-all duration-200 cursor-pointer flex items-center gap-1"
+            :class="currentLocale === 'pt' ? 'bg-emerald-400 text-[#050805] font-bold shadow-[0_0_8px_rgba(0,255,102,0.4)]' : 'text-[#7aa382] hover:text-emerald-300'"
+            title="Mudar idioma para Português"
+            aria-label="Português (Brasil)"
+          >
+            <span>🇧🇷</span>
+            <span>PT</span>
+          </button>
+          <button 
+            @click="setLocale('en')"
+            class="px-2 py-1 rounded transition-all duration-200 cursor-pointer flex items-center gap-1"
+            :class="currentLocale === 'en' ? 'bg-emerald-400 text-[#050805] font-bold shadow-[0_0_8px_rgba(0,255,102,0.4)]' : 'text-[#7aa382] hover:text-emerald-300'"
+            title="Switch language to English"
+            aria-label="English (USA)"
+          >
+            <span>🇺🇸</span>
+            <span>EN</span>
+          </button>
+        </div>
+
         <!-- matrix toggle button (desktop) -->
         <button 
           class="font-mono text-xs text-[#e2ffe9] bg-emerald-500/5 border border-emerald-500/20 hover:border-emerald-400 hover:bg-emerald-500/15 hover:shadow-[0_0_10px_rgba(0,255,102,0.3)] px-3 py-1.5 rounded transition-all duration-200 cursor-pointer flex items-center gap-2"
@@ -66,7 +90,7 @@
         aria-label="Toggle navigation menu"
       >
         <span class="text-emerald-700">[</span>
-        <span class="font-bold tracking-wider">{{ isMobileMenuOpen ? 'CLOSE' : 'MENU' }}</span>
+        <span class="font-bold tracking-wider">{{ isMobileMenuOpen ? (data.header?.menuClose || 'FECHAR') : (data.header?.menuOpen || 'MENU') }}</span>
         <span class="text-emerald-700">]</span>
       </button>
 
@@ -83,15 +107,37 @@
     >
       <div v-if="isMobileMenuOpen" class="md:hidden absolute top-full left-0 w-full bg-[#060a06]/95 backdrop-blur-xl border-b-2 border-emerald-600 p-6 shadow-2xl">
         <div class="flex justify-between items-center border-b border-dashed border-emerald-500/20 pb-3 mb-5 text-xs text-[#7aa382]">
-          <span class="text-emerald-400 font-bold">/// NAVIGATION_PANEL</span>
+          <span class="text-emerald-400 font-bold">{{ data.header.mobilePanel }}</span>
           
-          <!-- toggle -->
-          <button 
-            class="font-mono text-xs bg-emerald-500/10 border border-emerald-500/30 text-[#e2ffe9] px-2.5 py-1 rounded flex items-center gap-1.5 cursor-pointer"
-            @click="emit('toggle-matrix')"
-          >
-            <span>MATRIX: <strong class="text-emerald-400">{{ isMatrixActive ? 'ON' : 'OFF' }}</strong></span>
-          </button>
+          <div class="flex items-center gap-2">
+            <!-- language switcher (mobile) -->
+            <div class="flex items-center bg-emerald-500/10 border border-emerald-500/30 rounded p-0.5 font-mono text-xs">
+              <button 
+                @click="setLocale('pt')"
+                class="px-2 py-0.5 rounded transition-all duration-200 cursor-pointer flex items-center gap-1"
+                :class="currentLocale === 'pt' ? 'bg-emerald-400 text-[#050805] font-bold' : 'text-[#7aa382] hover:text-emerald-300'"
+              >
+                <span>🇧🇷</span>
+                <span>PT</span>
+              </button>
+              <button 
+                @click="setLocale('en')"
+                class="px-2 py-0.5 rounded transition-all duration-200 cursor-pointer flex items-center gap-1"
+                :class="currentLocale === 'en' ? 'bg-emerald-400 text-[#050805] font-bold' : 'text-[#7aa382] hover:text-emerald-300'"
+              >
+                <span>🇺🇸</span>
+                <span>EN</span>
+              </button>
+            </div>
+
+            <!-- toggle -->
+            <button 
+              class="font-mono text-xs bg-emerald-500/10 border border-emerald-500/30 text-[#e2ffe9] px-2.5 py-1 rounded flex items-center gap-1.5 cursor-pointer"
+              @click="emit('toggle-matrix')"
+            >
+              <span>MATRIX: <strong class="text-emerald-400">{{ isMatrixActive ? 'ON' : 'OFF' }}</strong></span>
+            </button>
+          </div>
         </div>
 
         <nav class="flex flex-col gap-3.5">
@@ -117,6 +163,7 @@
 
 <script setup>
 import { useHeader } from '../composables/useHeader';
+import { useI18n } from '../composables/useI18n';
 import { navItems } from '../data/portfolioData';
 
 const props = defineProps({
@@ -129,4 +176,5 @@ const props = defineProps({
 const emit = defineEmits(['toggle-matrix']);
 
 const { isScrolled, isMobileMenuOpen, activeSection, toggleMobileMenu, closeMobileMenu } = useHeader();
+const { currentLocale, setLocale, data } = useI18n();
 </script>

@@ -21,7 +21,7 @@
             <!-- terminal header -->
             <div class="flex items-center gap-3">
               <div class="font-mono text-xs sm:text-sm text-[#d1e6d5] hidden sm:flex items-center gap-1">
-                <span class="text-cyan-400">guest@rafael</span>
+                <span class="text-cyan-400">{{ data.common?.guest || 'visitante' }}@rafael</span>
                 <span class="text-emerald-500">:</span>
                 <span class="text-emerald-400">~/docs</span>
                 <span class="text-white">$</span>
@@ -50,15 +50,15 @@
                 :href="activeCv.path" 
                 :download="activeCv.downloadName"
                 class="flex items-center gap-1.5 px-3 py-1.5 bg-emerald-500/15 hover:bg-emerald-400 text-emerald-300 hover:text-[#050805] border border-emerald-500/70 hover:border-emerald-300 rounded font-mono text-xs transition-all duration-200 hover:shadow-[0_0_15px_rgba(0,255,102,0.4)] cursor-pointer"
-                title="Baixar arquivo PDF"
+                title="Download PDF"
               >
                 <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
                   <polyline points="7 10 12 15 17 10"/>
                   <line x1="12" y1="15" x2="12" y2="3"/>
                 </svg>
-                <span class="hidden sm:inline">Baixar PDF</span>
-                <span class="sm:hidden">Baixar</span>
+                <span class="hidden sm:inline">{{ data.cvModal.download }}</span>
+                <span class="sm:hidden">{{ data.cvModal.download }}</span>
               </a>
 
               <!-- new tab -->
@@ -67,21 +67,21 @@
                 target="_blank" 
                 rel="noopener noreferrer"
                 class="flex items-center gap-1 px-2.5 py-1.5 bg-emerald-500/10 hover:bg-emerald-500/25 text-[#a3cca9] hover:text-emerald-300 border border-emerald-500/50 hover:border-emerald-400 rounded font-mono text-xs transition-all duration-200 cursor-pointer"
-                title="Abrir em tela cheia / nova aba"
+                title="Open in new tab"
               >
                 <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
                   <polyline points="15 3 21 3 21 9"/>
                   <line x1="10" y1="14" x2="21" y2="3"/>
                 </svg>
-                <span class="hidden sm:inline">Nova aba</span>
+                <span class="hidden sm:inline">{{ data.cvModal.newTab }}</span>
               </a>
 
               <!-- close -->
               <button 
                 @click="close"
                 class="p-1.5 text-[#96be9e] hover:text-red-400 transition-colors font-mono text-sm cursor-pointer ml-1"
-                aria-label="Fechar"
+                aria-label="Close"
               >
                 ✕
               </button>
@@ -102,7 +102,7 @@
           <!-- terminal footer -->
           <div class="px-4 py-2 bg-[#08120a] border-t-2 border-emerald-500/50 flex items-center justify-between font-mono text-xs text-[#a3cca9]">
             <span>STATUS: <strong class="text-emerald-400 font-bold">PDF_LOADED</strong></span>
-            <span class="text-emerald-500">Pressione ESC para fechar</span>
+            <span class="text-emerald-500">{{ data.cvModal.escHint }}</span>
           </div>
 
         </div>
@@ -113,6 +113,7 @@
 
 <script setup>
 import { ref, computed, watch, onMounted, onUnmounted } from 'vue';
+import { useI18n } from '../composables/useI18n';
 
 const props = defineProps({
   isOpen: {
@@ -122,8 +123,13 @@ const props = defineProps({
 });
 
 const emit = defineEmits(['close']);
+const { currentLocale, data } = useI18n();
 
-const currentLang = ref('pt');
+const currentLang = ref(currentLocale.value);
+
+watch(currentLocale, (newLang) => {
+  currentLang.value = newLang;
+});
 
 const languages = [
   { id: 'pt', label: 'PT-BR' },
@@ -157,6 +163,7 @@ const handleKeyDown = (e) => {
 
 watch(() => props.isOpen, (newVal) => {
   if (newVal) {
+    currentLang.value = currentLocale.value;
     document.body.style.overflow = 'hidden';
   } else {
     document.body.style.overflow = '';
