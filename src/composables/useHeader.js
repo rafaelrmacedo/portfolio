@@ -8,7 +8,7 @@ export function useHeader() {
   const updateActiveSection = () => {
     isScrolled.value = window.scrollY > 30;
 
-    const sections = ['hero', 'about', 'projects', 'skills', 'contact'];
+    const sections = ['hero', 'about', 'projects', 'skills'];
 
     if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 60) {
       activeSection.value = sections[sections.length - 1];

@@ -3,7 +3,6 @@ export const navItems = [
   { id: 'about', label: 'about', href: '#about' },
   { id: 'projects', label: 'projects', href: '#projects' },
   { id: 'skills', label: 'skills', href: '#skills' },
-  { id: 'contact', label: 'contact', href: '#contact' },
 ];
 
 export const heroData = {

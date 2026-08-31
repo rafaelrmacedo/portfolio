@@ -26,8 +26,6 @@
       </section>
 
       <SkillsSection />
-
-      <ContactSection />
     </main>
 
     <footer class="border-t border-emerald-500/20 bg-[#040704]/90 py-5 font-mono text-xs text-[#7aa382] mt-10 relative z-10">
@@ -45,7 +43,6 @@ import AppHeader from './components/AppHeader.vue';
 import HeroSection from './components/HeroSection.vue';
 import AboutSection from './components/AboutSection.vue';
 import SkillsSection from './components/SkillsSection.vue';
-import ContactSection from './components/ContactSection.vue';
 
 const isMatrixActive = ref(false);
 </script>
