@@ -32,10 +32,21 @@ export function useMatrix(canvasRef, props) {
     ctx.fillRect(0, 0, width, height);
   };
 
-  const draw = () => {
+  let lastTime = 0;
+  const fps = 25; // velocidade suave e cinemática
+  const interval = 1000 / fps;
+
+  const draw = (currentTime = 0) => {
     if (!ctx || !props.isActive) return;
 
-    ctx.fillStyle = 'rgba(5, 8, 5, 0.08)';
+    animationFrameId = requestAnimationFrame(draw);
+
+    const delta = currentTime - lastTime;
+    if (delta < interval) return;
+
+    lastTime = currentTime - (delta % interval);
+
+    ctx.fillStyle = 'rgba(5, 8, 5, 0.09)';
     ctx.fillRect(0, 0, width, height);
 
     ctx.font = `${fontSize}px "JetBrains Mono", "Fira Code", monospace`;
@@ -55,8 +66,6 @@ export function useMatrix(canvasRef, props) {
 
       drops[i]++;
     }
-
-    animationFrameId = requestAnimationFrame(draw);
   };
 
   const handleResize = () => {

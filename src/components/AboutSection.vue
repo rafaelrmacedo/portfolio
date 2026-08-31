@@ -18,7 +18,7 @@
           <h2 class="font-mono text-emerald-400 text-2xl font-bold mb-4 tracking-wide flex items-center gap-2">
             <span>/// {{ aboutData.title }}</span>
           </h2>
-          <div class="font-mono text-sm sm:text-base leading-relaxed text-[#d1e6d5] flex flex-col gap-3 max-w-4xl">
+          <div class="font-mono text-sm sm:text-base leading-relaxed text-[#d1e6d5] flex flex-col gap-3 w-full">
             <p v-for="(paragraph, idx) in aboutData.summary" :key="idx" v-html="formatBioText(paragraph)"></p>
           </div>
         </div>
