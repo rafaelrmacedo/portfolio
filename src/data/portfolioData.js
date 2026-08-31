@@ -24,25 +24,26 @@ export const heroData = {
       name: 'Download CV',
       href: '#',
       icon: 'download',
-      title: 'Download Currículo / CV'
+      title: 'Visualizar / Baixar Currículo',
+      action: 'cv-modal'
     },
     {
       name: 'GitHub',
-      href: 'https://github.com',
+      href: 'https://github.com/rafaelrmacedo',
       icon: 'github',
       title: 'Perfil no GitHub',
       external: true
     },
     {
       name: 'LinkedIn',
-      href: 'https://linkedin.com',
+      href: 'https://www.linkedin.com/in/rafael-macedo-656057216/',
       icon: 'linkedin',
       title: 'Perfil no LinkedIn',
       external: true
     },
     {
       name: 'Email',
-      href: 'mailto:contato@rafael.dev',
+      href: 'mailto:rafaelrodriguesmacedo2004@gmail.com',
       icon: 'email',
       title: 'Enviar E-mail'
     }
